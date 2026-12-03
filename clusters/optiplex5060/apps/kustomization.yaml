@@ -7,6 +7,7 @@ resources:
   - auth.yaml
   - ingress.yaml
   - chrome.yaml
+  - codeg.yaml
   - socks5.yaml
   - opensandbox-prereqs.yaml
   - opensandbox-controller.yaml

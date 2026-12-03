@@ -1,0 +1,76 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: codeg-data
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
+spec:
+  storageClassName: local-path-thinkpad
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 20Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: codeg
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: codeg
+  template:
+    metadata:
+      labels:
+        app: codeg
+    spec:
+      automountServiceAccountToken: false
+      nodeSelector:
+        kubernetes.io/hostname: thinkpadx13-2022
+      tolerations:
+        - key: workload
+          operator: Equal
+          value: kubeflow
+          effect: NoSchedule
+      containers:
+        - name: codeg
+          image: xintaofei/codeg:0.51.1
+          ports:
+            - name: http
+              containerPort: 3080
+          env:
+            - name: CODEG_HOST
+              value: 0.0.0.0
+            - name: CODEG_PORT
+              value: "3080"
+            - name: CODEG_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: codeg-auth
+                  key: token
+          readinessProbe:
+            tcpSocket:
+              port: http
+          volumeMounts:
+            - name: data
+              mountPath: /data
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: codeg-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: codeg
+spec:
+  selector:
+    app: codeg
+  ports:
+    - name: http
+      port: 3080
+      targetPort: http
