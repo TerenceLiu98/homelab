@@ -27,6 +27,8 @@ spec:
     metadata:
       labels:
         app: codeg
+      annotations:
+        sidecar.istio.io/inject: "false"
     spec:
       automountServiceAccountToken: false
       nodeSelector:
