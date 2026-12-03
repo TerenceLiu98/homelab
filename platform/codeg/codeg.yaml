@@ -12,6 +12,20 @@ spec:
     requests:
       storage: 150Gi
 ---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: codeg-home
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
+spec:
+  storageClassName: local-path-thinkpad
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 20Gi
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -72,9 +86,14 @@ spec:
             tcpSocket:
               port: http
           volumeMounts:
+            - name: home
+              mountPath: /root
             - name: data
               mountPath: /data
       volumes:
+        - name: home
+          persistentVolumeClaim:
+            claimName: codeg-home
         - name: data
           persistentVolumeClaim:
             claimName: codeg-data
