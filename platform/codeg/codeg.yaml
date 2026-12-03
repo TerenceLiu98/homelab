@@ -41,6 +41,10 @@ spec:
       containers:
         - name: codeg
           image: xintaofei/codeg:0.51.1
+          resources:
+            requests:
+              cpu: "6"
+              memory: 24Gi
           ports:
             - name: http
               containerPort: 3080
