@@ -20,6 +20,8 @@ providers:
     scope: openid profile email groups
     code_challenge_method: S256
     oidcConfig:
+      audienceClaims:
+        - aud
       issuerURL: https://auth.initio.cc
       skipDiscovery: true
       jwksURL: http://dex.identity.svc.cluster.local:5556/keys
