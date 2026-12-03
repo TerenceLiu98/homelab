@@ -3,3 +3,7 @@ kind: Kustomization
 resources:
   - codeg.yaml
   - ingress.yaml
+configMapGenerator:
+  - name: codeg-oauth2-proxy-config
+    files:
+      - oauth2-proxy.yaml

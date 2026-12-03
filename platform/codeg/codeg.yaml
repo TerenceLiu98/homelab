@@ -49,6 +49,16 @@ spec:
               value: 0.0.0.0
             - name: CODEG_PORT
               value: "3080"
+            - name: CODEG_AUTH
+              value: proxy-jwt
+            - name: CODEG_PROXY_AUTH_HEADER
+              value: X-Codeg-Dex-Assertion
+            - name: CODEG_PROXY_AUTH_JWKS_URL
+              value: https://auth.initio.cc/keys
+            - name: CODEG_PROXY_AUTH_ISSUER
+              value: https://auth.initio.cc
+            - name: CODEG_PROXY_AUTH_AUDIENCE
+              value: codeg-oidc
             - name: CODEG_TOKEN
               valueFrom:
                 secretKeyRef:
