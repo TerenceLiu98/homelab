@@ -20,6 +20,8 @@ providers:
     scope: openid profile email groups
     code_challenge_method: S256
     oidcConfig:
+      emailClaim: email
+      groupsClaim: groups
       audienceClaims:
         - aud
       issuerURL: https://auth.initio.cc
