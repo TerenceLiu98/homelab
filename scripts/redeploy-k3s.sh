@@ -99,7 +99,7 @@ fi
 
 for ip in $WORKER_IPS; do
   NODE_TOKEN="$(cat /var/lib/rancher/k3s/server/node-token)"
-  ${REMOTE_SSH} "${REMOTE_USER}@${ip}" "curl -sfL https://get.k3s.io | K3S_URL=https://${MASTER_IP}:6443 K3S_TOKEN='${NODE_TOKEN}' INSTALL_K3S_VERSION='${K3S_VERSION}' INSTALL_K3S_EXEC='agent --node-ip ${ip} --node-external-ip ${ip} --data-dir ${WORKER_DATA_DIR} --node-label kubeflow-compute=true --node-taint workload=kubeflow:NoSchedule --kubelet-arg image-gc-high-threshold=75 --kubelet-arg image-gc-low-threshold=65 --kubelet-arg eviction-hard=memory.available<1Gi,nodefs.available<10%,imagefs.available<15%' sh -"
+  ${REMOTE_SSH} "${REMOTE_USER}@${ip}" "curl -sfL https://get.k3s.io | K3S_URL=https://${MASTER_IP}:6443 K3S_TOKEN='${NODE_TOKEN}' INSTALL_K3S_VERSION='${K3S_VERSION}' INSTALL_K3S_EXEC='agent --node-ip ${ip} --node-external-ip ${ip} --data-dir ${WORKER_DATA_DIR} --node-label kubeflow-compute=true --kubelet-arg image-gc-high-threshold=75 --kubelet-arg image-gc-low-threshold=65 --kubelet-arg eviction-hard=memory.available<1Gi,nodefs.available<10%,imagefs.available<15%' sh -"
 done
 
 scripts/prepare-host-redis.sh "${MASTER_IP}"

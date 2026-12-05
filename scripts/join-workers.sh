@@ -46,7 +46,7 @@ echo "Joining workers into https://$MASTER_IP:6443 with k3s $K3S_VERSION"
 echo "Token: ${NODE_TOKEN}" | sed 's/.\{20\}/& /g' | sed 's/\(.*\) .*/\1.../'
 
 for ip in $WORKER_IPS; do
-  AGENT_EXEC="agent --node-ip ${ip} --node-external-ip ${ip} --data-dir ${AGENT_DATA_DIR} --node-label kubeflow-compute=true --node-taint workload=kubeflow:NoSchedule --kubelet-arg image-gc-high-threshold=75 --kubelet-arg image-gc-low-threshold=65 --kubelet-arg eviction-hard=memory.available<1Gi,nodefs.available<10%,imagefs.available<15%"
+  AGENT_EXEC="agent --node-ip ${ip} --node-external-ip ${ip} --data-dir ${AGENT_DATA_DIR} --node-label kubeflow-compute=true --kubelet-arg image-gc-high-threshold=75 --kubelet-arg image-gc-low-threshold=65 --kubelet-arg eviction-hard=memory.available<1Gi,nodefs.available<10%,imagefs.available<15%"
   echo "---"
   echo "[$ip] checking SSH reachability"
   if ! $SSH_BIN $SSH_OPTS ${REMOTE_USER}@${ip} 'true' >/dev/null 2>&1; then
@@ -73,7 +73,6 @@ EOF
     if [ -n "$node_name" ]; then
       echo "[$ip] labeling node $node_name as kubeflow-compute=true"
       ${KUBECTL} label node "$node_name" kubeflow-compute=true --overwrite
-      ${KUBECTL} taint node "$node_name" workload=kubeflow:NoSchedule --overwrite
     else
       echo "[$ip] node not visible yet; label it later with: ${KUBECTL} label node <node-name> kubeflow-compute=true --overwrite" >&2
     fi
