@@ -426,7 +426,7 @@ spec:
                                     - key: "kubernetes.io/hostname"
                                       operator: "In"
                                       values:
-                                        - "terenceliumacbookpro2015"
+                                        - "macbookpro-2015"
                     #options:
                     #  - configKey: "dedicated_node_per_notebook"
                     #    displayName: "Dedicated Node Per Notebook"
