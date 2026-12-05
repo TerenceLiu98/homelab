@@ -17,7 +17,6 @@ spec:
         - values-dev-cpu.yaml
       values: |-
         image:
-          repository: ghcr.io/bayes-cluster/hephaestus-server
           tag: main
 
         publicScheme: https
@@ -25,33 +24,21 @@ spec:
         appsDomain: "*.apps.heph.initio.cc"
 
         ingress:
-          enabled: true
-          className: traefik
           tls:
             enabled: true
             secretName: initio-cc-tls
 
         persistence:
-          storageClass: juicefs-sc
-          size: 5Gi
+          storageClass: ""
 
         gitea:
-          enabled: true
           host: heph-git.initio.cc
           ingress:
-            enabled: true
-            className: traefik
             tls:
               enabled: true
               secretName: initio-cc-tls
           persistence:
-            storageClass: juicefs-sc
-            size: 10Gi
-
-        config:
-          auth:
-            admin_usernames:
-              - platform-admin
+            storageClass: ""
   destination:
     server: https://kubernetes.default.svc
     namespace: hephaestus-system
