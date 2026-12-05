@@ -6,3 +6,6 @@ resources:
   - storage.yaml
   - auth.yaml
   - monitoring.yaml
+  - jobset.yaml
+  - kueue.yaml
+  - next-hephaestus.yaml

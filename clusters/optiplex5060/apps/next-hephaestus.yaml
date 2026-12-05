@@ -1,0 +1,59 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: platform-next-hephaestus
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Bayes-Cluster/Next-Hephaestus.git
+    targetRevision: master
+    path: charts/next-hephaestus
+    helm:
+      releaseName: heph
+      valueFiles:
+        - values-dev-cpu.yaml
+      values: |-
+        image:
+          repository: ghcr.io/bayes-cluster/hephaestus-server
+          tag: main
+
+        publicScheme: https
+        domain: heph.initio.cc
+        appsDomain: "*.apps.heph.initio.cc"
+
+        ingress:
+          enabled: true
+          className: traefik
+          tls:
+            enabled: true
+            secretName: initio-cc-tls
+
+        persistence:
+          storageClass: juicefs-sc
+          size: 5Gi
+
+        gitea:
+          enabled: true
+          host: heph-git.initio.cc
+          ingress:
+            enabled: true
+            className: traefik
+            tls:
+              enabled: true
+              secretName: initio-cc-tls
+          persistence:
+            storageClass: juicefs-sc
+            size: 10Gi
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: hephaestus-system
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
