@@ -6,8 +6,12 @@ metadata:
 spec:
   repo: https://juicedata.github.io/charts/
   chart: juicefs-csi-driver
+  version: 0.34.0
   targetNamespace: kube-system
   valuesContent: |-
+    # Keep the mount image aligned with the format job image.
+    defaultMountImage:
+      ce: juicedata/mount:ce-v1.4.2
     controller:
       replicas: 1
     globalConfig:

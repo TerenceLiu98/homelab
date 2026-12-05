@@ -3,7 +3,6 @@ kind: Kustomization
 resources:
   - namespace.yaml
   - kube-prometheus-stack.yaml
-  - istiod-servicemonitor.yaml
 configMapGenerator:
   - name: grafana-dashboards
     namespace: monitoring

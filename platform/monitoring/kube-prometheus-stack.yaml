@@ -63,7 +63,7 @@ spec:
         storageSpec:
           volumeClaimTemplate:
             spec:
-              storageClassName: local-path-thinkpad
+              storageClassName: juicefs-sc
               resources:
                 requests:
                   storage: 15Gi
@@ -72,27 +72,6 @@ spec:
         probeSelectorNilUsesHelmValues: false
         ruleSelectorNilUsesHelmValues: false
         additionalScrapeConfigs:
-          # Istio envoy sidecars: every pod with an istio-proxy container
-          - job_name: istio-envoy-sidecars
-            metrics_path: /stats/prometheus
-            kubernetes_sd_configs:
-              - role: pod
-            relabel_configs:
-              - source_labels:
-                  [__meta_kubernetes_pod_container_name]
-                action: keep
-                regex: istio-proxy
-              - source_labels: [__meta_kubernetes_pod_ip]
-                action: replace
-                regex: (.+)
-                target_label: __address__
-                replacement: ${1}:15090
-              - source_labels: [__meta_kubernetes_namespace]
-                action: replace
-                target_label: namespace
-              - source_labels: [__meta_kubernetes_pod_name]
-                action: replace
-                target_label: pod
           # Cilium agent metrics (:9962, enabled via redeploy-k3s.sh helm sets)
           - job_name: cilium-agent
             kubernetes_sd_configs:

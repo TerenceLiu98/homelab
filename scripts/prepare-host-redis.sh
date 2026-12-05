@@ -58,8 +58,12 @@ requirepass ${PASSWORD}
 # END K3S JUICEFS
 EOF
 
-systemctl enable --now valkey.service
-systemctl restart valkey.service
+SERVICE=valkey.service
+if systemctl cat valkey-server.service >/dev/null 2>&1; then
+  SERVICE=valkey-server.service
+fi
+systemctl enable --now "$SERVICE"
+systemctl restart "$SERVICE"
 
 echo "Host Redis-compatible metadata service is running on ${NODE_IP}:6379"
 echo "Password is stored in ${PASS_FILE}"

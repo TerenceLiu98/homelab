@@ -14,15 +14,7 @@ require_env \
   BASE_DOMAIN \
   GITHUB_CLIENT_ID \
   GITHUB_CLIENT_SECRET \
-  GITHUB_ALLOWED_LOGIN \
-  GITHUB_ALLOWED_EMAIL \
   ARGO_DEX_CLIENT_SECRET \
-  KUBEFLOW_OIDC_CLIENT_SECRET \
-  GITEA_OIDC_CLIENT_SECRET \
-  GITEA_ADMIN_USERNAME \
-  GITEA_ADMIN_PASSWORD \
-  GITEA_RUNNER_REGISTRATION_TOKEN \
-  OPENSANDBOX_API_KEY \
   DEX_LOCAL_ADMIN_EMAIL \
   DEX_LOCAL_ADMIN_USERNAME \
   DEX_LOCAL_ADMIN_BCRYPT_HASH \
@@ -49,31 +41,7 @@ metadata:
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: gitea
----
-apiVersion: v1
-kind: Namespace
-metadata:
-  name: oauth2-proxy
----
-apiVersion: v1
-kind: Namespace
-metadata:
   name: monitoring
----
-apiVersion: v1
-kind: Secret
-metadata:
-  name: dex-runtime
-  namespace: identity
-type: Opaque
-stringData:
-  github-client-id: "${GITHUB_CLIENT_ID}"
-  github-client-secret: "${GITHUB_CLIENT_SECRET}"
-  argo-client-secret: "${ARGO_DEX_CLIENT_SECRET}"
-  kubeflow-client-secret: "${KUBEFLOW_OIDC_CLIENT_SECRET}"
-  gitea-client-secret: "${GITEA_OIDC_CLIENT_SECRET}"
-  local-admin-bcrypt-hash: "${DEX_LOCAL_ADMIN_BCRYPT_HASH}"
 ---
 apiVersion: v1
 kind: Secret
@@ -104,16 +72,6 @@ stringData:
         secret: "${ARGO_DEX_CLIENT_SECRET}"
         redirectURIs:
           - https://argo.${BASE_DOMAIN}/auth/callback
-      - id: kubeflow-oidc
-        name: Kubeflow
-        secret: "${KUBEFLOW_OIDC_CLIENT_SECRET}"
-        redirectURIs:
-          - https://kubeflow.${BASE_DOMAIN}/oauth2/callback
-      - id: gitea
-        name: Gitea
-        secret: "${GITEA_OIDC_CLIENT_SECRET}"
-        redirectURIs:
-          - https://git.${BASE_DOMAIN}/user/oauth2/dex/callback
       - id: grafana
         name: Grafana
         secret: "${GRAFANA_OIDC_CLIENT_SECRET}"
@@ -129,35 +87,6 @@ stringData:
           redirectURI: https://auth.${BASE_DOMAIN}/callback
           useLoginAsID: true
           loadAllGroups: false
----
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: dex-allowed-users
-  namespace: identity
-data:
-  github-login: "${GITHUB_ALLOWED_LOGIN}"
-  github-email: "${GITHUB_ALLOWED_EMAIL}"
----
-apiVersion: v1
-kind: Secret
-metadata:
-  name: oauth2-proxy-global-dex
-  namespace: oauth2-proxy
-type: Opaque
-stringData:
-  client-id: "kubeflow-oidc"
-  client-secret: "${KUBEFLOW_OIDC_CLIENT_SECRET}"
----
-apiVersion: v1
-kind: Secret
-metadata:
-  name: gitea-admin
-  namespace: gitea
-type: Opaque
-stringData:
-  username: "${GITEA_ADMIN_USERNAME}"
-  password: "${GITEA_ADMIN_PASSWORD}"
 ---
 apiVersion: v1
 kind: Secret
@@ -178,39 +107,6 @@ type: Opaque
 stringData:
   admin-user: "admin"
   admin-password: "${GRAFANA_ADMIN_PASSWORD}"
----
-apiVersion: v1
-kind: Secret
-metadata:
-  name: gitea-oauth-dex
-  namespace: gitea
-type: Opaque
-stringData:
-  key: "gitea"
-  secret: "${GITEA_OIDC_CLIENT_SECRET}"
----
-apiVersion: v1
-kind: Secret
-metadata:
-  name: gitea-actions-token
-  namespace: gitea
-type: Opaque
-stringData:
-  token: "${GITEA_RUNNER_REGISTRATION_TOKEN}"
----
-apiVersion: v1
-kind: Namespace
-metadata:
-  name: opensandbox-system
----
-apiVersion: v1
-kind: Secret
-metadata:
-  name: opensandbox-api-key
-  namespace: opensandbox-system
-type: Opaque
-stringData:
-  api-key: "${OPENSANDBOX_API_KEY}"
 ---
 apiVersion: v1
 kind: Secret

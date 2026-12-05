@@ -9,7 +9,7 @@ spec:
       restartPolicy: OnFailure
       containers:
         - name: juicefs
-          image: juicedata/juicefs-csi-driver:v0.31.7
+          image: juicedata/mount:ce-v1.4.2
           command:
             - sh
             - -ec

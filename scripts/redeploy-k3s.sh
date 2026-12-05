@@ -3,15 +3,18 @@ set -eu
 
 MASTER_IP="${MASTER_IP:-192.168.2.153}"
 # External IP advertised for the control-plane node (ingress/loadbalancer egress).
-# The optiplex5060's Tailscale IP is 100.118.192.86; keep node-ip on the intranet
+# The optiplex5060's Tailscale IP is 100.88.135.20; keep node-ip on the intranet
 # while exposing ingress over Tailscale.
-MASTER_EXTERNAL_IP="${MASTER_EXTERNAL_IP:-100.118.192.86}"
+MASTER_EXTERNAL_IP="${MASTER_EXTERNAL_IP:-100.88.135.20}"
 WORKER_IPS="${WORKER_IPS-192.168.2.148 192.168.2.197}"
 REMOTE_USER="${REMOTE_USER:-terenceliu}"
 [ -z "${REMOTE_SSH:-}" ] && REMOTE_SSH="ssh -F /dev/null -o StrictHostKeyChecking=no"
 INSTALL_HELM="${INSTALL_HELM:-1}"
 UNINSTALL_PREVIOUS="${UNINSTALL_PREVIOUS:-1}"
+CILIUM_VERSION="${CILIUM_VERSION:-1.20.5}"
 CILIUM_MTU="${CILIUM_MTU:-1500}"
+K3S_VERSION="${INSTALL_K3S_VERSION:-}"
+WORKER_DATA_DIR="${WORKER_DATA_DIR:-/srv/k3s-agent}"
 
 if [ "$(id -u)" -ne 0 ]; then
   echo "Run this script as root on optiplex5060." >&2
@@ -73,7 +76,7 @@ if command -v k3s >/dev/null 2>&1; then
 fi
 
 if [ "$INSTALL_HELM" = "1" ]; then
-  helm upgrade --install cilium cilium --repo https://helm.cilium.io --namespace kube-system --create-namespace \
+  helm upgrade --install cilium cilium --repo https://helm.cilium.io --version "${CILIUM_VERSION}" --namespace kube-system --create-namespace \
     --kubeconfig /etc/rancher/k3s/k3s.yaml \
     --set k8sServiceHost="${MASTER_IP}" \
     --set k8sServicePort=6443 \
@@ -96,7 +99,7 @@ fi
 
 for ip in $WORKER_IPS; do
   NODE_TOKEN="$(cat /var/lib/rancher/k3s/server/node-token)"
-  ${REMOTE_SSH} "${REMOTE_USER}@${ip}" "curl -sfL https://get.k3s.io | K3S_URL=https://${MASTER_IP}:6443 K3S_TOKEN='${NODE_TOKEN}' INSTALL_K3S_EXEC='agent --node-ip ${ip} --node-external-ip ${ip} --data-dir /srv/k3s-agent --node-label kubeflow-compute=true --node-taint workload=kubeflow:NoSchedule --kubelet-arg image-gc-high-threshold=75 --kubelet-arg image-gc-low-threshold=65 --kubelet-arg eviction-hard=memory.available<1Gi,nodefs.available<10%,imagefs.available<15%' sh -"
+  ${REMOTE_SSH} "${REMOTE_USER}@${ip}" "curl -sfL https://get.k3s.io | K3S_URL=https://${MASTER_IP}:6443 K3S_TOKEN='${NODE_TOKEN}' INSTALL_K3S_VERSION='${K3S_VERSION}' INSTALL_K3S_EXEC='agent --node-ip ${ip} --node-external-ip ${ip} --data-dir ${WORKER_DATA_DIR} --node-label kubeflow-compute=true --node-taint workload=kubeflow:NoSchedule --kubelet-arg image-gc-high-threshold=75 --kubelet-arg image-gc-low-threshold=65 --kubelet-arg eviction-hard=memory.available<1Gi,nodefs.available<10%,imagefs.available<15%' sh -"
 done
 
 scripts/prepare-host-redis.sh "${MASTER_IP}"
