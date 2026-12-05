@@ -29,7 +29,7 @@ spec:
             secretName: initio-cc-tls
 
         persistence:
-          storageClass: ""
+          storageClass: juicefs-sc
 
         gitea:
           host: heph-git.initio.cc
@@ -38,7 +38,7 @@ spec:
               enabled: true
               secretName: initio-cc-tls
           persistence:
-            storageClass: ""
+            storageClass: juicefs-sc
   destination:
     server: https://kubernetes.default.svc
     namespace: hephaestus-system
