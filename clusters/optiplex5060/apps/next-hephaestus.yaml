@@ -47,6 +47,11 @@ spec:
           persistence:
             storageClass: juicefs-sc
             size: 10Gi
+
+        config:
+          auth:
+            admin_usernames:
+              - platform-admin
   destination:
     server: https://kubernetes.default.svc
     namespace: hephaestus-system
