@@ -43,9 +43,12 @@ spec:
         config:
           auth:
             admin_usernames: [platform-admin, coord-admin]
+          storage_pool:
+            shared_storage_class: juicefs-sc
           tenant:
             workspace_pvc:
-              storage_class: juicefs-sc
+              storage_class: ""
+
               access_mode: ReadWriteMany
             storage_classes:
               - name: juicefs-sc
