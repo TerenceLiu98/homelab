@@ -16,6 +16,8 @@ spec:
       valueFiles:
         - values-dev-cpu.yaml
       values: |-
+        replicaCount: 0
+
         image:
           tag: sha-da3b978
 
