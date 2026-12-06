@@ -9,7 +9,7 @@ spec:
   project: default
   source:
     repoURL: https://github.com/Bayes-Cluster/Next-Hephaestus.git
-    targetRevision: task/274
+    targetRevision: master
     path: charts/next-hephaestus
     helm:
       releaseName: heph
@@ -17,7 +17,7 @@ spec:
         - values-dev-cpu.yaml
       values: |-
         image:
-          tag: sha-d1c1f9f
+          tag: sha-a27fadc
 
         publicScheme: https
         domain: heph.initio.cc
