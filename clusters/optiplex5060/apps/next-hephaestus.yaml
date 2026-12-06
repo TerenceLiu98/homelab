@@ -17,7 +17,7 @@ spec:
         - values-dev-cpu.yaml
       values: |-
         image:
-          tag: sha-a27fadc
+          tag: sha-0a5a8a4
 
         publicScheme: https
         domain: heph.initio.cc
