@@ -9,7 +9,7 @@ spec:
   project: default
   source:
     repoURL: https://github.com/Bayes-Cluster/Next-Hephaestus.git
-    targetRevision: master
+    targetRevision: 9be7829
     path: charts/next-hephaestus
     helm:
       releaseName: heph
@@ -17,7 +17,7 @@ spec:
         - values-dev-cpu.yaml
       values: |-
         image:
-          tag: sha-40856ef
+          tag: sha-9be7829
 
         publicScheme: https
         domain: heph.initio.cc
@@ -42,7 +42,7 @@ spec:
 
         config:
           auth:
-            admin_usernames: [platform-admin]
+            admin_usernames: [platform-admin, coord-admin]
           storage_pool:
             shared_storage_class: juicefs-sc
           tenant:
