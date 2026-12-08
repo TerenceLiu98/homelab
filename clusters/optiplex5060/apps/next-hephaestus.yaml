@@ -42,7 +42,7 @@ spec:
 
         config:
           auth:
-            admin_usernames: [platform-admin, coord-admin]
+            admin_usernames: [platform-admin]
           storage_pool:
             shared_storage_class: juicefs-sc
           tenant:
