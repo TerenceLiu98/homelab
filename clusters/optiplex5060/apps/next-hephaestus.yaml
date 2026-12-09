@@ -8,16 +8,16 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/Bayes-Cluster/Next-Hephaestus.git
-    targetRevision: 9be7829
-    path: charts/next-hephaestus
+    repoURL: https://github.com/heph-ie/hephaestus.git
+    targetRevision: af190f4
+    path: charts/hephaestus
     helm:
       releaseName: heph
       valueFiles:
         - values-dev-cpu.yaml
       values: |-
         image:
-          tag: sha-9be7829
+          tag: sha-af190f4
 
         publicScheme: https
         domain: heph.initio.cc
