@@ -9,7 +9,7 @@ spec:
   project: default
   source:
     repoURL: https://github.com/heph-ie/hephaestus.git
-    targetRevision: task/289
+    targetRevision: master
     path: charts/hephaestus
     helm:
       releaseName: heph
