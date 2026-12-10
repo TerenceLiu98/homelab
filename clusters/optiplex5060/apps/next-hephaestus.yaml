@@ -9,7 +9,7 @@ spec:
   project: default
   source:
     repoURL: https://github.com/heph-ie/hephaestus.git
-    targetRevision: c056e72
+    targetRevision: task/289
     path: charts/hephaestus
     helm:
       releaseName: heph
@@ -17,7 +17,7 @@ spec:
         - values-dev-cpu.yaml
       values: |-
         image:
-          tag: sha-c056e72
+          tag: sha-4c07dce
 
         publicScheme: https
         domain: heph.initio.cc
